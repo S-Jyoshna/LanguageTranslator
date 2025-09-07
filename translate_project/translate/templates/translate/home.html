@@ -1,0 +1,107 @@
+{% block content %}
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+.container {
+    width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #45a049;
+}
+a {
+    text-decoration: none;
+    margin-right: 10px;
+}
+.top-buttons {
+    text-align: center;
+    margin-bottom: 20px;
+}
+p {
+    margin-top: 15px;
+}
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+</style>
+
+<div class="container">
+    <h1>Welcome {{ request.user.username }}</h1>
+
+    <!-- Top Buttons -->
+
+
+    <!-- Translation Form -->
+    <form method="POST" action="{% url 'translate_text' %}">
+        {% csrf_token %}
+
+        <!-- Input Text -->
+        <label for="text">📝 Enter text to translate:</label>
+        <textarea id="text" name="text" rows="4" placeholder="Type your text here...">{{ text }}</textarea><br>
+
+        <!-- Destination Language -->
+        <label for="dest_lang">🌐 Translate to:</label>
+        <select id="dest_lang" name="dest_lang">
+            {% for code, lang in languages.items %}
+                <option value="{{ code }}">{{ lang|capfirst }}</option>
+            {% endfor %}
+        </select><br>
+
+        <!-- Translate Button -->
+        <button type="submit">➡️ Translate</button>
+    </form>
+
+    <!-- Result -->
+    {% if translated_text %}
+        <div class="result-box">
+            <p>🔍 Detected Language: <strong>{{ detected_lang }}</strong></p>
+            <p>💬 Translated Text: <strong>{{ translated_text }}</strong></p>
+        </div>
+    {% endif %}
+</div>
+<div class="top-buttons">
+        <a href="{% url 'history' %}"><button type="button">📜 History</button></a>
+        <a href="{% url 'logout' %}"><button type="button">🔒 Logout</button></a>
+    </div>
+{% endblock %}
